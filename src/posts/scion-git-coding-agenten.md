@@ -40,15 +40,17 @@ davon nichts vor.
 ## Was Scion ist
 
 Wenn ich hier von Scion spreche, meine ich
-[CarterT27/scion](https://github.com/CarterT27/scion), ein Open-Source-Projekt in
-Rust unter Apache-2.0-Lizenz.
+[meinen Fork ArekCzarnik/scion](https://github.com/ArekCzarnik/scion). Er basiert
+auf dem Open-Source-Projekt [CarterT27/scion](https://github.com/CarterT27/scion),
+geschrieben in Rust unter Apache-2.0-Lizenz.
 
 Die Idee stammt von Anthropic. In einem
 [Artikel vom Oktober 2026](https://www.anthropic.com/research/redesigning-source-control)
-beschreibt das Unternehmen sein internes System gleichen Namens. CarterT27/scion
-ist davon eine unabhängige Clean-Room-Implementierung. Es ist weder Anthropics
-Code noch mit Anthropic verbunden, und Anthropics Leistungszahlen lassen sich
-nicht darauf übertragen.
+beschreibt das Unternehmen sein internes System gleichen Namens. 
+
+Ich nutze Scion nicht nur, sondern entwickle auch daran mit. In meinem Fork
+arbeite ich gerade an einer Integration mit SPIRE, damit sich Agenten sauber
+authentifizieren können. Mehr dazu am Ende des Artikels.
 
 Zwei Dinge unterscheiden Scion vor allem von Git:
 
@@ -152,7 +154,7 @@ Das ist der größte Preis, den man für Scion zahlt. Ein Pull Request auf GitHu
 oder ein Merge Request auf GitLab bündelt vieles an einem Ort: Diff, Kommentare,
 Änderungswünsche, Freigaberegeln und den Merge-Button.
 
-CarterT27/scion enthält nichts davon. Review, CI und Code-Suche liegen außerhalb
+Scion enthält nichts davon. Review, CI und Code-Suche liegen außerhalb
 des Projekts, und Land-Policies sind in Version 1 nur als Erweiterung vorgesehen.
 Anthropic nutzt dafür ein eigenes Werkzeug namens Antique, das nicht öffentlich
 ist.
@@ -206,7 +208,7 @@ sich der Stand seitdem nicht verändert hat. Ist jemand schneller gewesen, begin
 der Versuch von vorn.
 
 Das spart das Warten in einer Schlange. Ob das Ergebnis funktioniert, ist eine
-andere Frage. Die [Spezifikation](https://github.com/CarterT27/scion/blob/main/SPEC.md)
+andere Frage. Die [Spezifikation](https://github.com/ArekCzarnik/scion/blob/main/SPEC.md)
 zieht die Grenze sehr klar:
 
 > "Scion guarantees textual merge correctness only."
@@ -300,11 +302,40 @@ Verträge, Sparse Checkouts und Tests nach dem Merge funktionieren ebenso mit Gi
 
 ---
 
+## Woran ich gerade arbeite: eine Identität pro Agent
+
+Im Agenten-Workflow fällt eine Lücke besonders auf. Ohne weitere
+Maßnahmen teilen sich alle Agenten einen Service-Principal wie `service:agent`
+und ein langlebiges Secret. Das hat drei Folgen:
+
+- Ein geleaktes Secret gilt, bis jemand es rotiert, und die Rotation betrifft
+  jeden Agenten.
+- Alle Agenten haben dieselben Rechte.
+- In der Historie steht `service:agent` und nicht, welcher Agent gehandelt hat.
+
+Deshalb baue ich in meinem Fork eine Anbindung an SPIRE, eine Implementierung
+des SPIFFE-Standards für Workload-Identitäten. Ein Agent bekommt von SPIRE ein
+kurzlebiges Token und tauscht es bei Scion gegen ein ebenfalls kurzlebiges
+Scion-Token. Ein gemeinsames Secret braucht er dafür nicht mehr. Menschen melden
+sich weiter über GitHub an.
+
+Für den Workflow aus diesem Artikel ist das nützlich, weil jeder Agent eine
+eigene Identität bekommt, die sich in den Zugriffsregeln benennen lässt. Agent A
+darf dann zum Beispiel nur in seinem Service schreiben, und nur der
+Integrationsdienst darf `main` ändern. Im Log steht außerdem, welcher Agent was
+getan hat.
+
+Wie das im Detail funktioniert, zeige ich im nächsten Artikel.
+
+---
+
 ## Quellen
 
-- [CarterT27/scion: README](https://github.com/CarterT27/scion)
-- [CarterT27/scion: Spezifikation](https://github.com/CarterT27/scion/blob/main/SPEC.md)
-- [CarterT27/scion: Merge-Verhalten](https://github.com/CarterT27/scion/blob/main/docs/implementation-defined.md)
+- [ArekCzarnik/scion: README](https://github.com/ArekCzarnik/scion)
+- [ArekCzarnik/scion: SPIFFE Workload Identity](https://github.com/ArekCzarnik/scion/blob/main/docs/features/spiffe-workload-identity.md)
+- [ArekCzarnik/scion: Spezifikation](https://github.com/ArekCzarnik/scion/blob/main/SPEC.md)
+- [ArekCzarnik/scion: Merge-Verhalten](https://github.com/ArekCzarnik/scion/blob/main/docs/implementation-defined.md)
+- [CarterT27/scion: Ursprungsprojekt](https://github.com/CarterT27/scion)
 - [Anthropic: Redesigning source control at Anthropic](https://www.anthropic.com/research/redesigning-source-control)
 - [Pro Git: Contributing to a Project](https://git-scm.com/book/en/v2/GitHub-Contributing-to-a-Project)
 - [GitHub Docs: Pull request reviews](https://docs.github.com/en/pull-requests/reference/pull-request-reviews)
