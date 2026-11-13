@@ -823,6 +823,20 @@ h3 {
   background: var(--bg-2);
 }
 
+.article-body .illustration,
+.prose .illustration {
+  margin: 1.9rem auto;
+  text-align: center;
+}
+
+.article-body .illustration img,
+.prose .illustration img {
+  width: auto;
+  max-width: min(100%, 440px);
+  max-height: 340px;
+  height: auto;
+}
+
 .article-body figcaption,
 .prose figcaption {
   margin-top: 0.65rem;

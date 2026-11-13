@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" role="img" aria-labelledby="t d">
+  <title id="t">Tool-Gateway als kontrollierter Zugang</title>
+  <desc id="d">Ein Orchestrator startet den KI-Agenten als Job im Pod. Die SPIRE-Infrastruktur liefert ihm über die lokale Workload API ein SVID. Der Agent ruft mit diesem Nachweis das Tool-Gateway auf. Das Gateway prüft Policy und Auftragsstatus und nutzt den passenden Provider-Zugang zu Jira oder einer anderen API.</desc>
+  <style>
+    .bg   { fill: #0b161d; stroke: #24404d; }
+    .box  { fill: #132832; stroke: #386070; }
+    .cy   { fill: #132b35; stroke: #72e4ff; }
+    .ok   { fill: #14312a; stroke: #6ff2b4; }
+    .warn { fill: #2b2519; stroke: #ffd166; }
+    rect  { stroke-width: 1; }
+    .big  { fill: #ecf8fb; font: 14px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .m    { fill: #9db6c0; font: 11.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .flow { stroke: #386070; stroke-width: 1.4; fill: none; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L9 5 L0 9 z" fill="#386070"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="759" height="299" rx="10"/>
+
+  <!-- Orchestrator -->
+  <rect class="box" x="16" y="34" width="150" height="48" rx="6"/>
+  <text class="big" x="91" y="63" text-anchor="middle">Orchestrator</text>
+
+  <!-- SPIRE -->
+  <rect class="box" x="16" y="190" width="150" height="56" rx="6"/>
+  <text class="big" x="91" y="214" text-anchor="middle">SPIRE</text>
+  <text class="m"   x="91" y="232" text-anchor="middle">Server + Node-Agent</text>
+
+  <!-- KI-Agent -->
+  <rect class="cy" x="206" y="110" width="140" height="60" rx="8"/>
+  <text class="big" x="276" y="136" text-anchor="middle" fill="#72e4ff">KI-Agent</text>
+  <text class="m"   x="276" y="154" text-anchor="middle">im Pod</text>
+
+  <!-- Gateway -->
+  <rect class="ok" x="428" y="110" width="140" height="60" rx="8"/>
+  <text class="big" x="498" y="136" text-anchor="middle" fill="#6ff2b4">Tool-Gateway</text>
+  <text class="m"   x="498" y="154" text-anchor="middle">prüft Aufrufer</text>
+
+  <!-- Jira / API -->
+  <rect class="box" x="628" y="110" width="116" height="60" rx="6"/>
+  <text class="big" x="686" y="136" text-anchor="middle">Jira</text>
+  <text class="m"   x="686" y="154" text-anchor="middle">oder andere API</text>
+
+  <!-- Policy -->
+  <rect class="warn" x="418" y="222" width="160" height="56" rx="6"/>
+  <text class="big" x="498" y="246" text-anchor="middle" fill="#ffd166">Policy</text>
+  <text class="m"   x="498" y="264" text-anchor="middle">+ Auftragsstatus</text>
+
+  <!-- Flows -->
+  <path class="flow" d="M166 58 C 236 58, 276 70, 276 106" marker-end="url(#a)"/>
+  <text class="m" x="184" y="24">startet Job</text>
+
+  <path class="flow" d="M166 218 C 236 218, 276 206, 276 174" marker-end="url(#a)"/>
+  <text class="m" x="184" y="272">Workload API: SVID</text>
+
+  <path class="flow" d="M346 140 H424" marker-end="url(#a)"/>
+  <text class="m" x="387" y="104" text-anchor="middle">Tool-Aufruf</text>
+  <text class="m" x="387" y="120" text-anchor="middle">mit SVID</text>
+
+  <path class="flow" d="M568 140 H624" marker-end="url(#a)"/>
+  <text class="m" x="598" y="104" text-anchor="middle">Provider-</text>
+  <text class="m" x="598" y="120" text-anchor="middle">Zugang</text>
+
+  <path class="flow" d="M498 170 V218" marker-end="url(#a)"/>
+</svg>
