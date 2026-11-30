@@ -191,9 +191,10 @@ History-Kompression und Observability mit Langfuse und W&B Weave mit.
 | Laufumgebung | Laptop, Container, Kubernetes | Kubernetes | Überall, wo die Anwendung läuft |
 | Tool-Isolation | WASM-Sandbox, signierte Tool-Pakete | Über MCP-Server | Tools im Prozess der Anwendung |
 | Identität und Egress | SPIFFE/SPIRE, OpenBao, NetworkPolicy aus der Spec | Mittel der Kubernetes-Plattform | Aufgabe der Host-Anwendung |
+| Web-UI | grauwolf studio: visueller Spec-Editor (Enterprise) | Agenten verwalten und chatten | Nicht im README beschrieben |
 | Handeln für Menschen | Transaction Tokens, `on_behalf_of` in Traces | Nicht im README beschrieben | Nicht im README beschrieben |
 
-Daraus ergeben sich für mich vier Vorteile von Grauwolf.
+Daraus ergeben sich für mich sechs Vorteile von Grauwolf.
 
 ### 1. Eine Spec, zwei Ausführungswege
 
@@ -214,8 +215,8 @@ eingebaut. Man muss sie nicht erst zusammenstecken.
 
 Ein generierter Grauwolf-Agent ist ein einzelnes Rust-Binary. Es gibt keine
 Python-Laufzeit wie bei den Python-Runtimes von kagent und keine JVM wie bei
-Koog. Das bedeutet schnellen Start, wenig Speicher und eine kleine
-Angriffsfläche im Container.
+Koog. Das bedeutet schnellen Start und eine kleine Angriffsfläche im
+Container. Wie klein der Fußabdruck konkret ist, zeigt Punkt 6.
 
 ### 4. Gebaut für die Arbeit mit Coding-Agenten
 
@@ -225,17 +226,83 @@ Framework, das Coding-Agenten gut bedienen können. Ein Architektur-Test
 (`cargo xtask check-arch`) und über hundert ADRs halten die Struktur stabil,
 auch wenn viel Code von Agenten mitgeschrieben wird.
 
+### 5. grauwolf studio: Agenten im Browser bauen
+
+kagent hat eine Web-UI, um Agenten zu verwalten und mit ihnen zu chatten.
+Grauwolf geht mit **grauwolf studio** einen Schritt weiter: Studio ist ein
+visueller Editor für die Spec selbst. Den Ablaufgraphen baut man auf einem
+Canvas, ein Assistent hilft beim Entwerfen und Reparieren, und über einen
+eigenen MCP-Endpunkt können auch Coding-Agenten direkt in Studio arbeiten.
+
+Das Ergebnis ist keine UI-eigene Konfiguration, sondern dieselbe JSON-Spec, die
+auch auf der Kommandozeile läuft. Was im Browser entsteht, lässt sich
+versionieren, reviewen, lokal testen und als Rust-Binary ausliefern. Studio
+läuft auf Wunsch im Cluster und rollt Harnesses dort direkt aus.
+
+Studio ist die Enterprise-Komponente von Grauwolf und nicht Teil der
+Open-Source-Distribution. Der Kern mit Spec, Interpreter, Generator, CLI und
+`grauwolf-k8-ops` bleibt Apache-2.0.
+
+### 6. Rund 3 MB Laufzeit pro Agent
+
+Ein generierter Grauwolf-Agent braucht zur Laufzeit rund **3 MB pro Agent**.
+Zum Vergleich: Eine Python-Runtime oder eine JVM belegt schon vor der ersten
+Zeile Agentenlogik ein Vielfaches davon.
+
+Das verändert, wie man mit Agenten plant. Statt eines großen Agenten, der
+alles darf, werden viele kleine, eng zugeschnittene Agenten bezahlbar: jeder
+mit eigener SPIFFE-Identität, eigenen Egress-Regeln und eigenen Tools. Der
+Speicher des Nodes geht an die Arbeit der Agenten statt an ihre Laufzeit, und
+auch Edge-Geräte oder kleine Cluster kommen in Frage. Weniger Laufzeit bedeutet außerdem weniger
+Abhängigkeiten im Container und damit eine kleinere Angriffsfläche.
+
 ### Wo die anderen vorne liegen
 
-Fairerweise: kagent ist reifer, hat eine große Community, eine Web-UI und
-fertige Ops-Tools für das Cloud-Native-Ökosystem. Wer Agenten vor allem für den
+Fairerweise: kagent ist reifer, hat eine große Community und fertige
+Ops-Tools für das Cloud-Native-Ökosystem. Wer Agenten vor allem für den
 Kubernetes-Betrieb will und GitOps lebt, ist dort gut aufgehoben. Koog ist die
 naheliegende Wahl, wenn das Team auf der JVM zu Hause ist oder Agenten direkt
 in eine Spring- oder Android-Anwendung einbetten möchte.
 
 Grauwolf passt, wenn Agenten mit sensiblen Daten arbeiten, im eigenen
 Cluster laufen sollen und Identität, Egress und Delegation nicht als
-Nachgedanke behandelt werden dürfen.
+Nachgedanke behandelt werden dürfen. Und wenn viele kleine Agenten statt
+weniger großer das Ziel sind.
+
+### Was als Nächstes kommt
+
+Grauwolf ist noch vor dem ersten Release, die Roadmap ist entsprechend voll.
+Als Nächstes stehen an:
+
+- **grauwolf studio** mit dem neuen Frontend als nächster großer Schritt
+- **GitHub-Workspaces**, damit Agenten direkt in Repositories arbeiten können
+- **SPIFFE-Federation**, damit Agenten über Trust-Domain-Grenzen hinweg
+  sicher zusammenarbeiten
+- **Netzwerkzugriff für WASM-Tools**, kontrolliert über dieselben
+  Egress-Regeln wie der Agent selbst
+- **Eigene WASM-Knoten** im Ablaufgraphen und ein neues Tool-ABI auf Basis
+  von WIT und Capabilities
+- **CEL-Ausdrücke** für Kanten im Graphen
+- **Weitere Anbindungen** wie ein ACP-Adapter, Redis als Store und Langfuse
+  für die Beobachtbarkeit
+
+### Ich suche Verstärkung
+
+Grauwolf ist bisher vor allem mein Projekt. Damit daraus ein Rudel wird,
+suche ich Verstärkung. Besonders freue ich mich über Menschen, die Lust haben
+auf:
+
+- **Rust**, von der Graph-Engine über den Code-Generator bis zu den Adaptern
+- **Kubernetes und Security**, also SPIFFE/SPIRE, OpenBao und NetworkPolicies
+- **WASM**, Tool-Sandbox und das neue Tool-ABI
+- **Frontend** für grauwolf studio
+- **Praxis**: echte Agenten bauen, Specs ausprobieren, Feedback und Doku
+
+Gute ADRs, Architektur-Tests und eine `AGENTS.md` pro Crate machen den
+Einstieg leichter, auch mit dem eigenen Coding-Agenten an der Seite. Wer
+mitmachen möchte, meldet sich am besten über ein
+[Issue im Repository](https://github.com/agentsw0rk/grauwolf/issues) oder
+direkt bei mir.
 
 ---
 
@@ -255,10 +322,8 @@ nutzt Grauwolf PostgreSQL mit pgvector.
 
 Grauwolf steht unter der Apache-2.0-Lizenz und ist aktuell in Version 0.1.4,
 also vor dem ersten Release. APIs können sich noch ändern, das Spec-Format ist
-aber versioniert (`spec_version: 1`). Als Nächstes steht **grauwolf studio**
-an, ein visueller Spec-Editor mit Canvas, Assistent und MCP-Endpunkt für
-Coding-Agenten. Studio ist eine Enterprise-Komponente und nicht Teil der
-Open-Source-Distribution. Interesse daran lässt sich über die Website melden.
+aber versioniert (`spec_version: 1`). Interesse an grauwolf studio lässt
+sich über die Website melden.
 
 Zum Ausprobieren gibt es ein öffentliches Container-Image ohne Login oder die
 CLI für Rust 1.85 oder neuer:
