@@ -336,10 +336,10 @@ Antwort. Es gibt dieselben drei Arten wie bei Jev:
 - **Ja oder Nein** mit einer Schwelle für die Wahrscheinlichkeit
 - **Bewertung** auf einer geordneten Skala
 
-Beantworten kann die Frage das Modell des Agenten oder ein
-System-One-Entscheidungsdienst wie RKEV. Dafür nennt die Entscheidung den
-Decider `system_one`, die Verbindung kommt aus `RKEV_BASE_URL` und
-`RKEV_API_KEY`.
+Beantworten kann die Frage das Modell des Agenten oder Jev selbst. Jev wird
+über RKEV bereitgestellt, den Dienst, an den Grauwolf die Entscheidung
+weitergibt. In der Spec nennt die Entscheidung dafür den Decider
+`system_one`, die Verbindung kommt aus `RKEV_BASE_URL` und `RKEV_API_KEY`.
 
 Das bringt drei Dinge:
 
@@ -351,7 +351,7 @@ Das bringt drei Dinge:
 - **Nachvollziehbar:** Die Entscheidung ist ein typisierter Wert im Graphen
   und taucht wie jeder andere Schritt in Events und Traces auf.
 
-Auch hier gilt das Zero-Trust-Prinzip: Der System-One-Dienst steht wie
+Auch hier gilt das Zero-Trust-Prinzip: RKEV steht wie
 Modell-Hosts und MCP-Server in der Egress-Liste, die `grauwolf spec egress`
 aus der Spec ableitet.
 
