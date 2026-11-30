@@ -318,6 +318,45 @@ nutzt Grauwolf PostgreSQL mit pgvector.
 
 ---
 
+## Schnelle Entscheidungen mit Jev und RKEV
+
+Viele Schritte in einem Agenten sind gar keine Textaufgabe, sondern eine
+Entscheidung. Gehört das Ticket zu Billing oder Technik? Ist die Anfrage
+dringend? Braucht der nächste Schritt das teure Modell? Im
+[Artikel über Jev](/posts/jev-system-one-modell/) habe ich beschrieben, warum
+dafür ein System-One-Modell besser passt als ein Sprachmodell: typisierte
+Antworten mit kalibrierter Wahrscheinlichkeit statt eines Strings, den man erst
+parsen muss.
+
+In Grauwolf ist das ein eigener Knotentyp. Ein `decide`-Knoten stellt eine
+typisierte Frage zu einem Wert, und `on_decision`-Kanten verzweigen auf die
+Antwort. Es gibt dieselben drei Arten wie bei Jev:
+
+- **Auswahl** aus mehreren Optionen
+- **Ja oder Nein** mit einer Schwelle für die Wahrscheinlichkeit
+- **Bewertung** auf einer geordneten Skala
+
+Beantworten kann die Frage das Modell des Agenten oder ein
+System-One-Entscheidungsdienst wie RKEV. Dafür nennt die Entscheidung den
+Decider `system_one`, die Verbindung kommt aus `RKEV_BASE_URL` und
+`RKEV_API_KEY`.
+
+Das bringt drei Dinge:
+
+- **Kein Parser-Code:** Der Antwortraum steht in der Spec. Ungültige Werte
+  kann es nicht geben, also auch keine Retries wegen kaputtem JSON.
+- **Schneller und günstiger:** Routing-Entscheidungen brauchen keinen Aufruf
+  eines großen Modells mehr. Das große Modell bleibt für die Schritte, die
+  wirklich Sprache brauchen.
+- **Nachvollziehbar:** Die Entscheidung ist ein typisierter Wert im Graphen
+  und taucht wie jeder andere Schritt in Events und Traces auf.
+
+Auch hier gilt das Zero-Trust-Prinzip: Der System-One-Dienst steht wie
+Modell-Hosts und MCP-Server in der Egress-Liste, die `grauwolf spec egress`
+aus der Spec ableitet.
+
+---
+
 ## Wie es weitergeht
 
 Grauwolf steht unter der Apache-2.0-Lizenz und ist aktuell in Version 0.1.4,
