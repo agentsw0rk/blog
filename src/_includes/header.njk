@@ -16,7 +16,7 @@
           {% if item.variant %}class="nav-link-{{ item.variant }}"{% endif %}
           href="{{ href }}"
           {% if not item.external %}data-nav-link{% endif %}
-          {% if item.external %}aria-label="{{ item.label }}: repobridge öffnen"{% endif %}
+          {% if item.external %}aria-label="{{ item.label }} öffnen"{% endif %}
         >{{ item.label }}</a>
       {% endfor %}
     </nav>

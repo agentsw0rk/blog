@@ -13,6 +13,12 @@ export default {
     { label: "Tags", url: "/tags/" },
     { label: "About", url: "/about/" },
     {
+      label: "Grauwolf",
+      url: "https://grauwolf.agentswork.de/",
+      external: true,
+      variant: "tool"
+    },
+    {
       label: "RepoBridge",
       url: "https://repobridge.agentswork.de/",
       external: true,
