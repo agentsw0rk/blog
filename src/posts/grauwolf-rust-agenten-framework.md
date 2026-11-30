@@ -26,8 +26,11 @@ nachrüsten musste. Identität, Egress-Regeln, Tool-Isolation und Delegation
 waren Aufgaben der Plattform drumherum, nicht des Frameworks.
 
 Daraus ist [Grauwolf](https://github.com/agentsw0rk/grauwolf) entstanden.
-Das Motto steht im README: **„Run with the pack. Trust no one.“** Kurz gesagt:
-Pure Rust. Any model. Zero trust.
+Das Motto: **„Run with the pack. Trust no one.“** Das Ziel steht auf
+[grauwolf.agentswork.de](https://grauwolf.agentswork.de/) gleich ganz oben:
+KI-Agenten bauen, die man in Produktion betreiben kann. Eine JSON-Spec,
+interpretiert oder nach Rust kompiliert, und mit Identität, Secrets und
+Policies nach Kubernetes ausgeliefert.
 
 ---
 
@@ -40,8 +43,10 @@ minimaler Agent sieht so aus:
 ```json
 {
   "spec_version": 1,
+  "name": "assistant",
   "model": { "provider": "ollama", "id": "qwen3.5:9b" },
-  "strategy": "single_run"
+  "system_prompt": "You are a helpful assistant. Answer briefly.",
+  "strategy": { "kind": "single_run" }
 }
 ```
 
@@ -59,7 +64,9 @@ Planern (LLM-Plan oder GOAP) und anderen Agenten als Schritte.
 Die Spec wird streng geprüft. Unbekannte Felder führen zum Fehler, und jede
 Fehlermeldung zeigt per JSON-Pointer auf die betroffene Stelle. Das klingt nach
 einem Detail. Es ist aber genau das, was man braucht, wenn nicht nur Menschen,
-sondern auch Coding-Agenten Specs schreiben.
+sondern auch Coding-Agenten Specs schreiben. Grauwolf bringt dafür sogar einen
+eigenen Builder-Agenten mit, der Specs schreibt und repariert. Jede Spec lässt
+sich außerdem als Mermaid-Diagramm ausgeben.
 
 ---
 
@@ -134,9 +141,21 @@ aus dem SPIFFE-Artikel konkret um:
   für wen ein Agent gehandelt hat.
 - **Budgets pro Lauf:** Schritte, Tool-Aufrufe, Tokens und Kosten lassen sich
   begrenzen.
+- **Checkpoints vor jedem Knoten:** Ein abgebrochener Lauf lässt sich mit
+  `grauwolf spec resume` fortsetzen. Dazu kommen Retries,
+  Fallback-Modelle und ein Response-Cache.
 
 Beobachtbarkeit kommt über OpenTelemetry nach den GenAI-Konventionen. Ruft
 ein Agent einen anderen über A2A oder MCP auf, bleibt alles in einem Trace.
+
+Der Weg in den Cluster ist kurz. `grauwolf-k8-ops doctor` prüft die
+Umgebung, danach wird der Agent aus einer Harness-Datei ausgerollt:
+
+```bash
+grauwolf-k8-ops agent deploy --harness harnesses/assistant.harness.json
+```
+
+Images lassen sich im Cluster bauen, Updates laufen als Rolling Update.
 
 Voraussetzungen sind entsprechend: Kubernetes 1.25+ mit einem CNI, das
 NetworkPolicies durchsetzt, SPIRE und OpenBao. Das ist kein Setup für fünf
@@ -227,7 +246,8 @@ OpenAI und kompatible Endpunkte, Anthropic (mit Prompt Caching), Google Gemini
 und Amazon Bedrock, dazu OpenRouter, DeepSeek, Mistral, Groq und weitere über
 das OpenAI-Format. Eine Spec kann Anbieter pro Subgraph mischen und
 Fallback-Modelle angeben. So läuft die Vorklassifikation lokal auf Ollama und
-nur der schwierige Schritt auf einem großen Modell.
+nur der schwierige Schritt auf einem großen Modell. Für RAG und Gedächtnis
+nutzt Grauwolf PostgreSQL mit pgvector.
 
 ---
 
@@ -237,12 +257,14 @@ Grauwolf steht unter der Apache-2.0-Lizenz und ist aktuell in Version 0.1.4,
 also vor dem ersten Release. APIs können sich noch ändern, das Spec-Format ist
 aber versioniert (`spec_version: 1`). Als Nächstes steht **grauwolf studio**
 an, ein visueller Spec-Editor mit Canvas, Assistent und MCP-Endpunkt für
-Coding-Agenten. Studio ist als Enterprise-Komponente geplant und nicht Teil der
-Open-Source-Distribution.
+Coding-Agenten. Studio ist eine Enterprise-Komponente und nicht Teil der
+Open-Source-Distribution. Interesse daran lässt sich über die Website melden.
 
-Ausprobieren lässt sich Grauwolf mit Rust 1.85 oder neuer:
+Zum Ausprobieren gibt es ein öffentliches Container-Image ohne Login oder die
+CLI für Rust 1.85 oder neuer:
 
 ```bash
+docker pull ghcr.io/agentsw0rk/grauwolf:0.1.4
 cargo install --git https://github.com/agentsw0rk/grauwolf grauwolf-cli
 ```
 
