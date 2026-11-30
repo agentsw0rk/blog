@@ -34,7 +34,7 @@
   <rect x="132" y="154" width="936" height="330" fill="url(#grauwolfGrid)" opacity="0.30"/>
   <line x1="312" y1="455" x2="888" y2="455" stroke="#0b161d" stroke-width="2" opacity="0.18" stroke-dasharray="4 14"/>
 
-  <text x="620" y="272" text-anchor="middle" fill="url(#ansiWord)" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="130" font-weight="900" letter-spacing="20">GRAUWOLF</text>
+  <text x="610" y="272" text-anchor="middle" fill="url(#ansiWord)" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="130" font-weight="900" letter-spacing="20">GRAUWOLF</text>
   <text x="600" y="352" text-anchor="middle" fill="url(#ansiGradient)" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="50" font-weight="900" letter-spacing="0">RUST AGENT FRAMEWORK</text>
   <text x="600" y="428" text-anchor="middle" fill="#0b161d" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="30" font-weight="900" letter-spacing="1">RUN WITH THE PACK. TRUST NO ONE.</text>
 
