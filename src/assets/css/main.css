@@ -837,6 +837,21 @@ h3 {
   height: auto;
 }
 
+/* Screenshots use the full article width; the image links to its full size. */
+.article-body .screenshot,
+.prose .screenshot {
+  margin: 1.9rem 0;
+}
+
+.article-body .screenshot img,
+.prose .screenshot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
 .article-body figcaption,
 .prose figcaption {
   margin-top: 0.65rem;

@@ -45,8 +45,8 @@ Die Knoten kommen aus dem Knotenkatalog der Laufzeit. Jeder Knoten auf der
 Fläche ist also genau ein Baustein, den es auch in der Spec gibt. Ein Fehler
 wird an dem Knoten angezeigt, an dem er steckt, und nicht erst beim Start.
 
-<figure class="illustration">
-  <img src="/assets/img/ahornblatt-studio/arbeitsflaeche.webp" alt="Die Oberfläche von ahornblatt studio: links der Datei-Explorer des Workspaces, in der Mitte ein Harness-Rahmen mit einem Agenten-Knoten und einem angeschlossenen Tool-Paket, rechts das Assistenten-Panel, unten das Run-Panel mit dem Budget von 100 Schritten, 200000 Token und 300 Sekunden." loading="lazy">
+<figure class="screenshot">
+  <a href="/assets/img/ahornblatt-studio/arbeitsflaeche.webp"><img src="/assets/img/ahornblatt-studio/arbeitsflaeche.webp" alt="Die Oberfläche von ahornblatt studio: links der Datei-Explorer des Workspaces, in der Mitte ein Harness-Rahmen mit einem Agenten-Knoten und einem angeschlossenen Tool-Paket, rechts das Assistenten-Panel, unten das Run-Panel mit dem Budget von 100 Schritten, 200000 Token und 300 Sekunden." loading="lazy"></a>
   <figcaption>Ein Workspace im Studio: der Harness als Rahmen um den Agenten, rechts der Assistent, unten das Run-Panel mit dem Budget aus der Spec.</figcaption>
 </figure>
 
@@ -110,8 +110,8 @@ Speicher, Zeitpläne und die Gegenstellen, die ihn aufrufen dürfen. Das Studio
 erzeugt daraus das Projekt, baut das Image, schiebt es in die Registry und
 deployt es.
 
-<figure class="illustration">
-  <img src="/assets/img/ahornblatt-studio/kubernetes.webp" alt="Der Kubernetes-Reiter des Studios: links die Liste der Agenten im Cluster, rechts die drei abgeschlossenen Schritte Generate project, Build and push und Deploy mit Status ready 1/1, darunter die Reiter Overview, Callers, Test call, Logs und Activity." loading="lazy">
+<figure class="screenshot">
+  <a href="/assets/img/ahornblatt-studio/kubernetes.webp"><img src="/assets/img/ahornblatt-studio/kubernetes.webp" alt="Der Kubernetes-Reiter des Studios: links die Liste der Agenten im Cluster, rechts die drei abgeschlossenen Schritte Generate project, Build and push und Deploy mit Status ready 1/1, darunter die Reiter Overview, Callers, Test call, Logs und Activity." loading="lazy"></a>
   <figcaption>Projekt erzeugen, Image bauen, deployen: der Weg in den Cluster in drei Schritten, danach Testaufruf, Logs und Aktivität am selben Ort.</figcaption>
 </figure>
 
