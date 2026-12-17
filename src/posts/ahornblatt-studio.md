@@ -146,7 +146,6 @@ einzelne Teile auseinander:
 - wie ein Agent vom Studio in den Cluster kommt und wie er dort Identität und
   Netzwerkrechte bekommt
 - wie Freigaben funktionieren, wenn ein Lauf auf einen Menschen wartet
-- wie Worker mit ihrer Hülle aufgebaut sind
 
 Wenn dich eines davon zuerst interessiert, schreib es mir. Mehr zu ahornblatt
 steht auf [ahornblatt.agentswork.de](https://ahornblatt.agentswork.de/).
