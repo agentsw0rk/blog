@@ -1,16 +1,16 @@
-# LinkedIn Teaser: Grauwolf
+# LinkedIn Teaser: ahornblatt
 
 KI-Agenten greifen auf Jira, Git und interne APIs zu. Identität, Egress und
 Tool-Isolation muss man dafür meist selbst um das Framework herum bauen.
 
-Deshalb habe ich Grauwolf entwickelt: ein Agenten-Framework in Rust. Ein
+Deshalb habe ich ahornblatt entwickelt: ein Agenten-Framework in Rust. Ein
 Agent ist eine JSON-Spec. Sie läuft interpretiert auf dem Laptop oder wird zu
 einem Rust-Binary mit rund 3 MB Laufzeit pro Agent. Tools laufen in einer
 WASM-Sandbox, Agenten sprechen per SPIFFE-mTLS, Egress-Regeln entstehen aus
 der Spec. Entscheidungen übernimmt auf Wunsch Jev über RKEV, ohne
-Parser-Code. Mit grauwolf studio entstehen Specs visuell im Browser.
+Parser-Code. Mit ahornblatt studio entstehen Specs visuell im Browser.
 
-Im Artikel zeige ich, wo sich Grauwolf von kagent und Koog unterscheidet, wo
+Im Artikel zeige ich, wo sich ahornblatt von kagent und Koog unterscheidet, wo
 die beiden vorne liegen und was als Nächstes kommt.
 
 Und: Ich suche Verstärkung. Wer Lust auf Rust, Kubernetes-Security, WASM oder
