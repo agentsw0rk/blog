@@ -125,17 +125,6 @@ Das Studio kann auch selbst als Pod im Cluster laufen.
 dann nur über einen Port-Forward oder einen Tunnel mit eigener Anmeldung,
 nie über einen offenen Port.
 
-## Worker
-
-Dazu kommt der Agententyp Worker. Ein normaler Agent trägt sein Verhalten in
-der Spec. Bei einem Worker kommt die Spec erst mit der Aufgabe an. Jede
-Aufgabe läuft in einer frischen Sitzung ohne Gedächtnis. Was ein Worker
-höchstens darf, legt eine Hülle fest, die der Betreiber schreibt: erlaubte
-Modelle, Werkzeuge, Hosts und Grenzen. Eine Aufgabe darf diese Hülle nur
-enger machen. Das Studio prüft die Spec vor dem Senden gegen die Hülle und
-zeigt jeden Verstoß an der Stelle, an der er steht. Dazu gibt es einen
-eigenen Artikel.
-
 ## Warum es so gebaut ist
 
 Das Studio ist aus einem früheren Projekt von mir entstanden, einem
